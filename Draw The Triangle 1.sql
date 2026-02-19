@@ -1,0 +1,22 @@
+/*
+Draw The Triangle 1
+P(R) represents a pattern drawn by Julia in R rows. The following pattern represents P(5):
+
+* * * * * 
+* * * * 
+* * * 
+* * 
+*
+Write a query to print the pattern P(20).
+*/
+delimiter $$ 
+create procedure while_proc()
+begin 
+    declare i int default 20 ;
+    while i >0 do 
+        select repeat('* ',i);
+        set i=i-1 ;
+    end while;
+end $$ 
+delimiter ;
+call while_proc;
